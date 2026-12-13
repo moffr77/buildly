@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e17">
+<title>Buildly AI — محرّر المواقع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e17;--bg2:#101725;--line:rgba(255,255,255,.10);--ink:#eef2f8;--muted:#98a2b8;--accent:#7c5cff;--gold:#d9b26a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;line-height:1.6}
+button,input,select,textarea{font-family:inherit}
+.bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:rgba(10,14,23,.9);backdrop-filter:blur(12px);z-index:5}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px}
+.mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(140deg,#7c5cff,#22d3ee);display:grid;place-items:center;color:#08111f;font-weight:900;font-size:13px}
+.bar .sp{flex:1}
+.dev{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.dev button{background:transparent;border:0;color:var(--muted);font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer}
+.dev button.on{background:rgba(124,92,255,.28);color:#fff}
+.btn{border:0;cursor:pointer;font-weight:800;border-radius:12px;padding:10px 16px;font-size:13.5px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(135deg,#7c5cff,#5b8cff);color:#fff;box-shadow:0 8px 24px -12px #7c5cff}
+.btn.gold{background:linear-gradient(135deg,#e6c27f,#d9b26a);color:#1a1408}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
+.btn.mini{padding:7px 11px;font-size:12px;border-radius:9px}
+
+/* start screen */
+.start{flex:1;overflow-y:auto;padding:26px 18px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;
+  background:radial-gradient(120% 70% at 80% -10%,rgba(124,92,255,.22),transparent 60%),radial-gradient(90% 60% at 0% 100%,rgba(34,211,238,.14),transparent 60%)}
+.start h1{font-size:clamp(25px,7.4vw,40px);font-weight:900;line-height:1.3;letter-spacing:-.6px;margin:14px 0 0;max-width:620px}
+.start h1 em{font-style:normal;background:linear-gradient(120deg,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.start p{color:var(--muted);font-size:14px;max-width:520px;margin:12px 0 0}
+.pill{font-size:11.5px;font-weight:800;color:#c9bfff;background:rgba(124,92,255,.15);border:1px solid rgba(124,92,255,.35);padding:6px 13px;border-radius:999px}
+.form{width:100%;max-width:560px;margin:24px auto 0;display:grid;gap:10px}
+.form .box{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:15px;padding:5px 6px 5px 14px}
+.form input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font-size:14.5px;padding:12px 4px}
+.form input::placeholder{color:#6b7488}
+.form .row2{display:flex;gap:8px}
+.form .row2 .box{flex:1}
+.tpls{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px}
+.tpl{font-size:12px;color:#c7cede;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:7px 12px;border-radius:999px;cursor:pointer}
+.tpl:active{background:rgba(124,92,255,.25)}
+
+/* work screen */
+.work{flex:1;display:flex;flex-direction:column;min-height:0}
+.stage{flex:1;min-height:0;overflow:auto;background:
+  radial-gradient(60% 50% at 50% 0%,rgba(124,92,255,.12),transparent 70%),#080c14;
+  display:flex;justify-content:center;padding:10px}
+.frame{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -30px #000;border:1px solid rgba(255,255,255,.1);
+  width:100%;max-width:420px;height:100%;min-height:320px;transform-origin:top center}
+.frame iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.panel{flex:0 0 auto;background:var(--bg2);border-top:1px solid var(--line);max-height:46vh;display:flex;flex-direction:column}
+.tabs{display:flex;gap:4px;padding:8px 10px 0}
+.tabs button{flex:1;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:9px 4px;cursor:pointer}
+.tabs button.on{color:#fff;border-bottom-color:var(--accent)}
+.panes{overflow-y:auto;padding:12px;flex:1}
+.pane{display:none}
+.pane.on{display:block}
+.lbl{font-size:11.5px;font-weight:800;color:var(--muted);margin:12px 0 7px}
+.lbl:first-child{margin-top:0}
+.pals{display:flex;gap:8px;flex-wrap:wrap}
+.pal{width:44px;height:44px;border-radius:12px;border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden}
+.pal.on{border-color:#fff;box-shadow:0 0 0 3px rgba(124,92,255,.45)}
+.pal i{position:absolute;inset:0;display:flex}
+.pal i b{flex:1}
+.sec{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;padding:9px 10px;margin-bottom:7px}
+.sec .nm{flex:1;font-size:13px;font-weight:700}
+.sec .ar{display:flex;gap:4px}
+.sec .ar button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);font-size:12px;cursor:pointer}
+.sw{width:40px;height:23px;border-radius:999px;background:rgba(255,255,255,.14);position:relative;cursor:pointer;flex:0 0 auto;border:0}
+.sw::after{content:'';position:absolute;top:3px;right:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.18s}
+.sw.on{background:var(--accent)}
+.sw.on::after{right:20px}
+.inp{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:13.5px;padding:10px 12px;outline:0;margin-bottom:8px}
+.inp:focus{border-color:rgba(124,92,255,.6)}
+.rowb{display:flex;gap:8px}
+.rowb .btn{flex:1}
+
+/* publish sheet */
+.sheet{position:fixed;inset:0;background:rgba(4,7,13,.72);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:40;padding:0}
+.sheet.on{display:flex}
+.sheet .card{width:100%;max-width:520px;background:var(--bg2);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px 26px;text-align:center}
+.sheet h3{margin:0 0 4px;font-size:18px;font-weight:900}
+.sheet p{color:var(--muted);font-size:13px;margin:0 0 16px}
+.link{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:12px}
+.link input{flex:1;min-width:0;background:transparent;border:0;color:#b9c2d6;font-size:11.5px;outline:0;direction:ltr;text-align:left}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(20px);background:#1b2334;border:1px solid var(--line);
+  color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:11px;opacity:0;transition:.22s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+@media(min-width:860px){
+  .work{flex-direction:row}
+  .stage{flex:1;padding:18px;align-items:flex-start}
+  .frame{height:calc(100% - 4px)}
+  .panel{flex:0 0 340px;max-height:none;border-top:0;border-inline-start:1px solid var(--line)}
+  .panes{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="brand" href="index.html" style="color:inherit;text-decoration:none"><div class="mark">B</div>Buildly</a>
+  <div class="sp"></div>
+  <div class="dev" id="dev">
+    <button data-dev="m" class="on">موبايل</button>
+    <button data-dev="d">ديسكتوب</button>
+  </div>
+  <button class="btn gold mini" id="pubBtn">نشر</button>
+</div>
+
+<!-- ================= start ================= -->
+<section class="start" id="startView">
+  <span class="pill">⚡ مولّد مواقع عربي — بيشتغل في المتصفح</span>
+  <h1>اكتب فكرتك،<br><em>وطلّع موقع كامل</em></h1>
+  <p>وصف سطر واحد كفاية: النشاط والمكان. Buildly يختار الاسم والألوان والأقسام والنصوص، وأنت تعدّل براحتك.</p>
+  <div class="form">
+    <div class="box">
+      <input id="idea" type="text" placeholder="مثال: مطعم مشويات في المنصورة" autocomplete="off">
+    </div>
+    <div class="row2">
+      <div class="box"><input id="brandIn" type="text" placeholder="اسم المشروع (اختياري)" autocomplete="off"></div>
+      <button class="btn pri" id="genBtn">ولّد الموقع</button>
+    </div>
+  </div>
+  <div class="tpls" id="tpls"></div>
+</section>
+
+<!-- ================= work ================= -->
+<section class="work hidden" id="workView">
+  <div class="stage" id="stage">
+    <div class="frame" id="frame"><iframe id="prev" title="معاينة الموقع"></iframe></div>
+  </div>
+  <aside class="panel">
+    <div class="tabs" id="tabs">
+      <button data-pane="colors" class="on">الألوان</button>
+      <button data-pane="sections">الأقسام</button>
+      <button data-pane="text">النصوص</button>
+    </div>
+    <div class="panes">
+      <div class="pane on" id="pane-colors">
+        <div class="lbl">باليتة جاهزة</div>
+        <div class="pals" id="pals"></div>
+        <div class="lbl">لون مخصّص</div>
+        <div class="rowb">
+          <input class="inp" id="accentIn" type="color" style="height:42px;padding:4px">
+          <button class="btn ghost mini" id="shuffle">باليتة عشوائية</button>
+        </div>
+        <div class="lbl">الخط</div>
+        <div class="rowb" id="fonts"></div>
+      </div>
+      <div class="pane" id="pane-sections">
+        <div class="lbl">أقسام الموقع — رتّب أو شيل</div>
+        <div id="secList"></div>
+        <div class="lbl">أضف قسم</div>
+        <div class="rowb" id="addSec"></div>
+      </div>
+      <div class="pane" id="pane-text">
+        <div class="lbl">الاسم</div>
+        <input class="inp" id="tBrand" type="text">
+        <div class="lbl">العنوان الرئيسي</div>
+        <input class="inp" id="tHero" type="text">
+        <div class="lbl">الوصف</div>
+        <textarea class="inp" id="tSub" rows="3"></textarea>
+        <div class="lbl">رقم التليفون</div>
+        <input class="inp" id="tPhone" type="text">
+        <div class="lbl">العنوان</div>
+        <input class="inp" id="tAddr" type="text">
+        <button class="btn pri" id="newIdea" style="width:100%;margin-top:6px">ابدأ فكرة تانية</button>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<div class="sheet" id="sheet">
+  <div class="card">
+    <h3>الموقع اتنشر ✅</h3>
+    <p>اتحفظ على الجهاز ده، واللينك بيفتح النسخة النهائية في أي وقت.</p>
+    <div class="link">
+      <input id="pubLink" readonly>
+      <button class="btn pri mini" id="copyBtn">نسخ</button>
+    </div>
+    <div class="rowb">
+      <a class="btn ghost mini" id="openLink" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">افتح الموقع</a>
+      <button class="btn ghost mini" id="dlBtn">نزّل HTML</button>
+      <button class="btn ghost mini" id="closeSheet">تمام</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+/* ============================================================
+   Buildly AI — محرّك توليد المواقع (بيشتغل بالكامل في المتصفح)
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const PALETTES = [
+  {id:'night', n:'ليلي ذهبي', dark:true,  bg:'#0d1117', surface:'#161d2b', ink:'#f3f6fb', muted:'#9aa6bd', accent:'#d9b26a', accent2:'#f0d9a8'},
+  {id:'clean', n:'أبيض هادي', dark:false, bg:'#ffffff', surface:'#f6f7fb', ink:'#101828', muted:'#667085', accent:'#4f46e5', accent2:'#0ea5e9'},
+  {id:'green', n:'أخضر طازة', dark:false, bg:'#ffffff', surface:'#f2f8f4', ink:'#0e1a14', muted:'#5b6b62', accent:'#0f9d58', accent2:'#7cc576'},
+  {id:'sea',   n:'تركواز بحري', dark:true, bg:'#071a1f', surface:'#0d2830', ink:'#eafcfd', muted:'#8fb3ba', accent:'#22d3ee', accent2:'#7cf0d8'},
+  {id:'wine',  n:'نبيتي فخم', dark:true,  bg:'#14080d', surface:'#21101a', ink:'#fdeef4', muted:'#b9929f', accent:'#e0476d', accent2:'#f7a1b5'},
+  {id:'sun',   n:'برتقالي دافئ', dark:false, bg:'#fffaf3', surface:'#fff1e2', ink:'#2b1a0e', muted:'#7a6553', accent:'#ea6a12', accent2:'#ffb066'}
+];
+
+const FONTS = [
+  {id:'cairo', n:'Cairo', css:"'Cairo',system-ui,sans-serif", gf:'Cairo:wght@400;600;700;900'},
+  {id:'tajawal', n:'Tajawal', css:"'Tajawal',system-ui,sans-serif", gf:'Tajawal:wght@400;700;800;900'},
+  {id:'almarai', n:'Almarai', css:"'Almarai',system-ui,sans-serif", gf:'Almarai:wght@400;700;800'},
+  {id:'rubik', n:'Rubik', css:"'Rubik',system-ui,sans-serif", gf:'Rubik:wght@400;600;800;900'}
+];
+
+const BANKS = {
+  restaurant:{
+    key:['مطعم','كافيه','قهوة','أكل','مشويات','كشري','فطار','برجر','بيتزا','حلويات','مخبز','عصير'],
+    label:'مطعم / كافيه',
+    names:['مطعم النخلة','كافيه سمر','بيت الكشري','مشويات الشيف','مخبز الحاجة'],
+    hero:['طعم البيت… على نار هادية','أكل طازة من الصبح','دفي وحنية في كل طبق'],
+    sub:['مكونات طازة كل يوم، وأطباق بتتجهز على نار هادية — من غير اختصارات.','فطار بلدي، غدا بيتي، وقعدة تريّح القلب.','مشويات على الفحم وأطباق بلدي بنفس طعم البيت.'],
+    services:[['مشويات على الفحم','كباب وكفتة وريش بتتجهز وقت الطلب'],['أكل بلدي','ملوخية وطواجن ومسقعة'],['فطار طازة','فول وطعمية وبيض بالبسطرمة'],['دليفري سريع','من ٣٠ لـ ٤٥ دقيقة للباب'],['عزومات ومناسبات','طلبات كبيرة بأسعار خاصة'],['حلويات البيت','أم علي وبسبوسة طازة يوميًا']],
+    menu:[['فطار النخلة','٤٥ ج.م','فول وطعمية وبيض وجبنة وعيش بلدي'],['مشويات مشكّلة','١٨٠ ج.م','كباب وكفتة وريش + أرز وسلطة'],['طاجن بطاطس باللحمة','١٢٠ ج.م','طاجن في الفرن على نار هادية'],['كشري كبير','٦٠ ج.م','كشري على أصوله مع الشطة والتقلية']],
+    gallery:['صالة العيلة','التراس','المطبخ المفتوح'],
+    stats:[['١٢ سنة','في المطبخ'],['٤.٩','تقييم جوجل'],['٣٠ دقيقة','دليفري']],
+    about:'بدأنا بمطبخ صغير وطربيزة واحدة. اليوم بقينا بنجهز أكتر من ٢٠٠ طلب في اليوم، وكل أطباقنا لسه بتتعمل بنفس الطريقة: مكونات طازة، نار هادية، ومن غير أي إضافات.',
+    cta:'احجز طربيزتك'
+  },
+  clinic:{
+    key:['عيادة','دكتور','طبيب','أسنان','علاج','عيادات','مستشفى','جلدية','باطنة','أطفال','تحاليل','صيدلية'],
+    label:'عيادة / مركز طبي',
+    names:['عيادة النور','مركز الشفاء','عيادة د. سارة','مركز الأسنان'],
+    hero:['رعاية صحية تبدأ بالاستماع','عيادة قريبة منك… ومواعيد مريحة','دقة في التشخيص، وراحة في التعامل'],
+    sub:['فريق طبي متخصص، أجهزة حديثة، ومواعيد منظمة من غير انتظار طويل.','بنشرحلك حالتك بالتفصيل، وبنمشي معاك خطوة بخطوة.','حجز أونلاين، وتذكير قبل الميعاد، ومتابعة بعد الزيارة.'],
+    services:[['كشف واستشارة','تشخيص دقيق وخطة علاج واضحة'],['تحاليل وأشعة','نتائج سريعة بتوصل على الواتساب'],['متابعة دورية','ملف طبي لكل حالة ومراجعة مستمرة'],['تجميل وعلاج','أحدث التقنيات وبأقل تدخل'],['أطفال','تعامل هادي ومخصص للأطفال'],['طوارئ','خط مباشر للاستفسارات العاجلة']],
+    menu:[['كشف جديد','٣٠٠ ج.م','يشمل التشخيص وخطة العلاج'],['إعادة كشف','١٥٠ ج.م','خلال ١٤ يوم'],['تنظيف وتلميع','٥٠٠ ج.م','جلسة واحدة'],['جلسة متابعة','١٠٠ ج.م','مراجعة النتائج']],
+    gallery:['استقبال العيادة','غرفة الكشف','قسم الأشعة'],
+    stats:[['١٥ سنة','خبرة'],['+٩٠٠٠','حالة'],['٤.٨','تقييم المرضى']],
+    about:'عيادة متخصصة بفريق من الأطباء والاستشاريين، وأجهزة تشخيص حديثة. هدفنا إن المريض يفهم حالته ويطمن، مش بس ياخد روشتة.',
+    cta:'احجز ميعادك'
+  },
+  store:{
+    key:['متجر','محل','ملابس','بيع','منتجات','تجارة','أونلاين','شنط','أحذية','عطور','موبايلات','إلكترونيات'],
+    label:'متجر إلكتروني',
+    names:['متجر النور','بيت الأناقة','ستايل','متجر المدينة'],
+    hero:['كل اللي محتاجه… في مكان واحد','منتجات مختارة بعناية','توصيل لكل المحافظات'],
+    sub:['بنختار كل منتج بإيدنا، وبنختبره قبل ما يوصلك. الدفع عند الاستلام متاح.','تشكيلة جديدة كل أسبوع، وأسعار من غير مبالغة.','استبدال خلال ١٤ يوم، ودعم بيرد عليك فعلًا.'],
+    services:[['توصيل سريع','١-٣ أيام لكل المحافظات'],['دفع عند الاستلام','أو تحويل أو محفظة إلكترونية'],['استبدال مجاني','خلال ١٤ يوم من الاستلام'],['دعم واتساب','ردّ في أقل من ساعة'],['تشكيلة جديدة','كل أسبوع منتجات جديدة'],['خصومات العميل الدائم','كوبونات لكل عملية شراء']],
+    menu:[['باكج الأساسيات','٤٩٩ ج.م','٣ قطع مختارة + شنطة هدية'],['باكج الشتاء','٨٩٩ ج.م','جاكيت + تيشيرت + كاب'],['باكج الهدايا','٦٥٠ ج.م','تغليف فاخر + كارت'],['طلب مخصص','حسب الطلب','كلّمنا ونجهزهولك']],
+    gallery:['تشكيلة الصيف','زاوية الهدايا','تغليف الطلبات'],
+    stats:[['+٤٠٠٠','عميل'],['١-٣ أيام','توصيل'],['٤.٧','تقييم']],
+    about:'متجر مصري بيبيع منتجات مختارة بعناية، بهدف واحد: إنك تطلب وأنت مطمن. بنصوّر كل منتج عندنا، وبنكتب المقاسات بدقة.',
+    cta:'اطلب دلوقتي'
+  },
+  gym:{
+    key:['جيم','رياضة','تمارين','لياقة','كمال','فتنس','يوجا','ملاكمة','سباحة'],
+    label:'جيم ولياقة',
+    names:['جيم القوة','Power House','استوديو اللياقة','جيم الحديد'],
+    hero:['جسمك يستاهل خطة… مش مجرد اشتراك','ابدأ من مستواك الحقيقي','نتيجة بتتشاف في ٨ أسابيع'],
+    sub:['مدربين معتمدين، برنامج غذائي مخصص، ومتابعة أسبوعية بالقياسات.','مفيش زحمة: حجز حصة مسبق، وأجهزة كفاية للكل.','تمارين تناسب جسمك وحالتك، من غير إصابات.'],
+    services:[['تدريب شخصي','مدرب مخصص لكل هدف'],['برنامج غذائي','خطة أكل واقعية على ميزانيتك'],['حصص جماعية','كروس فيت و HIIT ويوجا'],['قياسات ومتابعة','كل أسبوعين بتقرير'],['ساونا واستشفاء','استرخاء بعد التمرين'],['حصص للسيدات','أوقات مخصصة وخصوصية كاملة']],
+    menu:[['اشتراك شهر','٧٥٠ ج.م','دخول غير محدود + قياسات'],['اشتراك ٣ شهور','١٨٠٠ ج.م','+ ٤ حصص تدريب شخصي'],['تدريب شخصي','٢٠٠ ج.م','الجلسة'],['برنامج أونلاين','٤٠٠ ج.م','متابعة أسبوعية عن بعد']],
+    gallery:['قاعة الحديد','منطقة الكارديو','استوديو الحصص'],
+    stats:[['+٦٠٠','عضو'],['٨ أسابيع','أول نتيجة'],['٤.٩','تقييم']],
+    about:'جيم بيشتغل على النتيجة مش على الصور. كل عضو بياخد خطة مبنية على قياساته ووقته، ومتابعة حقيقية من مدرب مسؤول عنه.',
+    cta:'احجز حصة تجريبية'
+  },
+  academy:{
+    key:['أكاديمية','كورس','دورة','تعليم','دروس','مدرسة','تدريب','انجليزي','برمجة','محاسبة','تأسيس'],
+    label:'أكاديمية / كورسات',
+    names:['أكاديمية المستقبل','مركز التعلم','أكاديمية سكيل','معهد النخبة'],
+    hero:['اتعلم مهارة… واشتغل بيها','كورسات عملية مش كلام نظري','ابدأ من الصفر لحد الشغل'],
+    sub:['كل كورس بمشروع عملي في الآخر، وشهادة، ومتابعة مع المدرب.','محاضرات مسجلة تشوفها في أي وقت + جلسات مباشرة أسبوعية.','دفع بالتقسيط، وضمان استرداد في أول أسبوعين.'],
+    services:[['محاضرات مسجلة','تشوفها في أي وقت على أي جهاز'],['جلسات مباشرة','أسئلة وحل مشاكل أسبوعيًا'],['مشروع تخرج','بورتفوليو حقيقي في الآخر'],['شهادة معتمدة','تضيفها في الـCV'],['متابعة فردية','مراجعة شغلك خطوة بخطوة'],['مجتمع طلاب','جروب للمساعدة والفرص']],
+    menu:[['كورس تأسيس','١٢٠٠ ج.م','٨ أسابيع + مشروع'],['كورس متقدم','٢٥٠٠ ج.م','١٢ أسبوع + شهادة'],['باكج المسار الكامل','٤٠٠٠ ج.م','٣ كورسات + متابعة'],['جلسة استشارة','مجانًا','تحديد المسار المناسب']],
+    gallery:['قاعة المحاضرات','ورشة المشاريع','جلسة مباشرة'],
+    stats:[['+١٢٠٠','طالب'],['٩٤٪','إتمام'],['٤.٨','تقييم']],
+    about:'أكاديمية بتعلّم مهارات بتتطلب في السوق فعليًا. المنهج مبني على شغل حقيقي، وكل طالب بيخرج بمشروع يقدر يعرضه.',
+    cta:'سجّل في أول كورس'
+  },
+  law:{
+    key:['محامي','محاماة','قانون','مكتب','استشارات','محاسب','تأمين','عقارات','شهر عقاري'],
+    label:'مكتب خدمات',
+    names:['مكتب العدالة','مكتب النخبة للمحاماة','مكتب الاستشارات'],
+    hero:['حقك محتاج حد فاهمه','استشارة واضحة… من أول مكالمة','خبرة سنين في صفك'],
+    sub:['فريق متخصص في القضايا المدنية والتجارية والعقارية، بمتابعة لحظية لكل ملف.','بنشرحلك الموقف القانوني بلغة بسيطة، وقبل أي خطوة.','سرية كاملة، وتعاقد واضح من غير مصاريف مفاجئة.'],
+    services:[['قضايا مدنية','رفع ودعاوى ومتابعة'],['عقود وشركات','تأسيس ومراجعة عقود'],['قضايا عمالية','حقوق عامل وصاحب عمل'],['استشارات','رأي قانوني مكتوب'],['تحصيل وديون','متابعة قضائية'],['شهر عقاري','توثيق ونقل ملكية']],
+    menu:[['استشارة','٥٠٠ ج.م','جلسة ٤٥ دقيقة + رأي مكتوب'],['مراجعة عقد','١٥٠٠ ج.م','مراجعة وتعديل'],['تأسيس شركة','٨٠٠٠ ج.م','كل الإجراءات'],['متابعة قضية','حسب القضية','اتفاق مكتوب']],
+    gallery:['قاعة الاجتماعات','مكتب المتابعة','أرشيف الملفات'],
+    stats:[['١٨ سنة','خبرة'],['+٧٠٠','قضية'],['٩٦٪','قضايا ناجحة']],
+    about:'مكتب بيشتغل على الملف من أوله لآخره: دراسة، خطة، تنفيذ، ومتابعة. العميل بيعرف موقفه القانوني قبل ما يدفع أي مليم.',
+    cta:'احجز استشارة'
+  }
+};
+
+const GENERIC = {
+  label:'موقع أعمال',
+  hero:['شغل نضيف… من أول مرة','اسم بيثق فيه الناس','بنشتغل صح من البداية'],
+  sub:['خدمات واضحة، أسعار معلنة، وتواصل سريع من غير لف ودوران.','فريق صغير بيهتم بالتفاصيل، وبيعمل الشغل مرة واحدة صح.','بنشتغل مع عملاء في كل مصر، وبنرد على كل استفسار.'],
+  services:[['خدمة سريعة','تسليم في الوقت المتفق عليه'],['أسعار واضحة','من غير مصاريف مخفية'],['دعم مستمر','متابعة بعد التسليم'],['شغل بضمان','لو فيه مشكلة بنصلحها'],['خبرة عملية','مشاريع حقيقية'],['تواصل سهل','واتساب وتليفون']],
+  menu:[['الباقة الأساسية','١٠٠٠ ج.م','الخدمة الأساسية'],['الباقة المتوسطة','٢٥٠٠ ج.م','+ متابعة شهر'],['الباقة الكاملة','٤٥٠٠ ج.م','كل حاجة + دعم']],
+  gallery:['الشغل','الفريق','المكان'],
+  stats:[['+٢٠٠','عميل'],['٥ سنين','خبرة'],['٤.٨','تقييم']],
+  about:'بنشتغل على مشاكل حقيقية لعميل حقيقي. كل مشروع بيتبني بالتفاصيل اللي تفرق في الآخر: وقت التسليم، الوضوح، والالتزام.',
+  cta:'كلّمنا دلوقتي',
+  names:['مشروعي','استوديو الشغل','الورشة']
+};
+
+function detect(idea){
+  const t = (idea||'').toLowerCase();
+  for (const k in BANKS){
+    if (BANKS[k].key.some(w => t.includes(w))) return k;
+  }
+  return null;
+}
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function uid(){ return Math.random().toString(36).slice(2,8); }
+
+function generate(idea, brandName){
+  const kind = detect(idea);
+  const b = kind ? BANKS[kind] : GENERIC;
+  const pal = PALETTES[Math.floor(Math.random()*PALETTES.length)];
+  const font = FONTS[Math.floor(Math.random()*FONTS.length)];
+  const name = (brandName||'').trim() || pick(b.names);
+  const hero = pick(b.hero), sub = pick(b.sub);
+  const secs = [
+    {type:'services', on:true, title:'اللي بنقدمه', items:b.services.map(x=>({t:x[0],d:x[1]}))},
+    {type:'about', on:true, title:'مين إحنا', text:b.about},
+    {type:'pricing', on:true, title:kind==='restaurant'?'المنيو':'الأسعار', items:b.menu.map(x=>({t:x[0],d:x[1],p:x[2]}))},
+    {type:'stats', on:true, title:'أرقامنا', items:b.stats.map(x=>({t:x[0],d:x[1]}))},
+    {type:'gallery', on:true, title:'من عندنا', items:b.gallery.map(x=>({t:x}))},
+    {type:'contact', on:true, title:'تواصل معانا'}
+  ];
+  return {
+    id: uid(), idea: idea||'', kind: kind||'generic', label: b.label,
+    brand: name, hero, sub, cta: b.cta,
+    phone: '0100 000 0000', address: 'القاهرة — مصر', hours:'يوميًا ٩ص — ١١م',
+    pal: pal.id, font: font.id, secs
+  };
+}
+
+/* ---------- render ---------- */
+function palOf(id){ return PALETTES.find(p=>p.id===id) || PALETTES[0]; }
+function fontOf(id){ return FONTS.find(f=>f.id===id) || FONTS[0]; }
+
+function renderSite(sp){
+  const p = Object.assign({}, palOf(sp.pal)), f = fontOf(sp.font);
+  if(sp.accent) p.accent = sp.accent;
+  const sh = p.dark ? '0 20px 50px -30px #000' : '0 18px 40px -28px rgba(16,24,40,.35)';
+  const S = {};
+  sp.secs.forEach(s=>S[s.type]=s);
+  const on = t => S[t] && S[t].on;
+  const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  let h = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(sp.brand)} — ${esc(sp.hero)}</title>
+<link href="https://fonts.googleapis.com/css2?family=${f.gf}&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:${f.css};background:${p.bg};color:${p.ink};line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;background:${p.dark?'rgba(10,14,23,.82)':'rgba(255,255,255,.86)'};backdrop-filter:blur(12px);border-bottom:1px solid ${p.dark?'rgba(255,255,255,.08)':'rgba(16,24,40,.08)'}}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px}
+.dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,${p.accent},${p.accent2});display:grid;place-items:center;color:#fff;font-size:14px;font-weight:900}
+.nav a.lnk{font-size:13.5px;opacity:.75;margin-inline-start:20px}
+.nav a.lnk:hover{opacity:1}
+.btn{display:inline-block;background:${p.accent};color:#fff;font-weight:800;font-size:14px;padding:12px 22px;border-radius:12px;box-shadow:0 10px 24px -14px ${p.accent}}
+.btn.alt{background:transparent;color:${p.ink};border:1px solid ${p.dark?'rgba(255,255,255,.18)':'rgba(16,24,40,.16)'};box-shadow:none}
+.hero{padding:64px 0 56px;background:radial-gradient(90% 90% at 85% 0%,${p.accent}22,transparent 60%),radial-gradient(70% 70% at 0% 100%,${p.accent2}18,transparent 60%)}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.22;letter-spacing:-1px;font-weight:900;max-width:640px}
+.hero p{opacity:.75;font-size:16px;max-width:520px;margin-top:16px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;color:${p.accent};background:${p.accent}1a;border:1px solid ${p.accent}44;padding:6px 13px;border-radius:999px;margin-bottom:18px}
+section.b{padding:52px 0}
+h2{font-size:clamp(22px,4vw,32px);font-weight:900;letter-spacing:-.5px}
+.sub{opacity:.65;font-size:14.5px;margin-top:8px;max-width:520px}
+.grid{display:grid;gap:14px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:${p.surface};border:1px solid ${p.dark?'rgba(255,255,255,.08)':'rgba(16,24,40,.07)'};border-radius:18px;padding:20px;box-shadow:${sh}}
+.card .ic{width:38px;height:38px;border-radius:11px;background:${p.accent}1f;border:1px solid ${p.accent}3d;display:grid;place-items:center;margin-bottom:12px;font-size:17px}
+.card b{display:block;font-size:15.5px;margin-bottom:5px}
+.card span{opacity:.68;font-size:13.5px;line-height:1.65}
+.about{display:grid;gap:22px;align-items:center}
+.about p{opacity:.75;font-size:15px}
+.prices{display:grid;gap:12px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.pr{background:${p.surface};border:1px solid ${p.dark?'rgba(255,255,255,.08)':'rgba(16,24,40,.07)'};border-radius:16px;padding:18px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.pr b{font-size:15px}
+.pr small{display:block;opacity:.62;font-size:12.5px;margin-top:3px}
+.pr .amt{font-weight:900;color:${p.accent};white-space:nowrap;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px;text-align:center}
+.st{background:${p.surface};border-radius:16px;padding:18px 10px;border:1px solid ${p.dark?'rgba(255,255,255,.08)':'rgba(16,24,40,.07)'}}
+.st b{display:block;font-size:clamp(20px,4.6vw,28px);font-weight:900;color:${p.accent}}
+.st span{font-size:12px;opacity:.65}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.gal div{aspect-ratio:1;border-radius:16px;background:linear-gradient(140deg,${p.accent}33,${p.accent2}22);display:grid;place-items:end center;padding:10px;font-size:11.5px;font-weight:700;opacity:.9}
+.contact{margin-top:26px;background:${p.surface};border:1px solid ${p.dark?'rgba(255,255,255,.08)':'rgba(16,24,40,.07)'};border-radius:20px;padding:24px;display:grid;gap:14px}
+.contact .row{display:flex;gap:10px;align-items:center;font-size:14.5px}
+.contact .row i{font-style:normal;width:34px;height:34px;border-radius:10px;background:${p.accent}1f;display:grid;place-items:center}
+footer{padding:28px 0;border-top:1px solid ${p.dark?'rgba(255,255,255,.08)':'rgba(16,24,40,.08)'};font-size:12.5px;opacity:.6;text-align:center}
+.cta{background:linear-gradient(135deg,${p.accent},${p.accent2});border-radius:22px;padding:34px 22px;text-align:center;color:#fff;margin:10px 0 0}
+.cta h2{color:#fff}
+.cta .btn{background:#fff;color:${p.accent};margin-top:16px;box-shadow:none}
+@media(min-width:820px){.about{grid-template-columns:1.1fr .9fr}.hero{padding:84px 0 70px}}
+</style></head><body>
+<header><div class="w nav">
+  <div class="logo"><div class="dot">${esc(sp.brand).charAt(0)}</div>${esc(sp.brand)}</div>
+  <div><a class="lnk" href="#srv">الخدمات</a><a class="lnk" href="#prc">${sp.kind==='restaurant'?'المنيو':'الأسعار'}</a><a class="lnk" href="#ct">تواصل</a></div>
+</div></header>
+<div class="hero"><div class="w">
+  <span class="kicker">${esc(sp.label)}</span>
+  <h1>${esc(sp.hero)}</h1>
+  <p>${esc(sp.sub)}</p>
+  <div class="acts"><a class="btn" href="#ct">${esc(sp.cta)}</a><a class="btn alt" href="tel:${esc(sp.phone).replace(/\s/g,'')}">${esc(sp.phone)}</a></div>
+</div></div>`;
+
+  if(on('services')) h += `<section class="b" id="srv"><div class="w"><h2>${esc(S.services.title)}</h2>
+<p class="sub">كل خدمة عندنا ليها مسؤول، وميعاد تسليم واضح.</p>
+<div class="grid">${S.services.items.map(x=>`<div class="card"><div class="ic">✦</div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div>`).join('')}</div></div></section>`;
+
+  if(on('about')) h += `<section class="b" style="background:${p.surface}55"><div class="w about">
+<div><h2>${esc(S.about.title)}</h2><p style="margin-top:12px">${esc(S.about.text||'')}</p></div>
+<div class="card"><b>ليه إحنا؟</b><span>وضوح في السعر، التزام في الميعاد، وردّ سريع على أي استفسار. بنشتغل معاك خطوة بخطوة لحد ما توصل للي عايزه.</span></div>
+</div></section>`;
+
+  if(on('pricing')) h += `<section class="b" id="prc"><div class="w"><h2>${esc(S.pricing.title)}</h2>
+<p class="sub">أسعار معلنة من الأول — من غير مفاجآت في الآخر.</p>
+<div class="prices">${S.pricing.items.map(x=>`<div class="pr"><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div><div class="amt">${esc(x.p)}</div></div>`).join('')}</div></div></section>`;
+
+  if(on('stats')) h += `<section class="b" style="padding-top:0"><div class="w"><div class="stats">${S.stats.items.map(x=>`<div class="st"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div>`).join('')}</div></div></section>`;
+
+  if(on('gallery')) h += `<section class="b" style="background:${p.surface}55"><div class="w"><h2>${esc(S.gallery.title)}</h2>
+<div class="gal">${S.gallery.items.map(x=>`<div>${esc(x.t)}</div>`).join('')}</div></div></section>`;
+
+  if(on('contact')) h += `<section class="b" id="ct"><div class="w"><h2>${esc(S.contact.title)}</h2>
+<p class="sub">كلّمنا وهنرد عليك في نفس اليوم.</p>
+<div class="contact">
+  <div class="row"><i>📞</i><div><b>${esc(sp.phone)}</b></div></div>
+  <div class="row"><i>📍</i><div>${esc(sp.address)}</div></div>
+  <div class="row"><i>🕘</i><div>${esc(sp.hours)}</div></div>
+  <a class="btn" href="tel:${esc(sp.phone).replace(/\s/g,'')}" style="text-align:center">${esc(sp.cta)}</a>
+</div>
+<div class="cta"><h2>جاهز نبدأ؟</h2><a class="btn" href="tel:${esc(sp.phone).replace(/\s/g,'')}">اتصل بينا</a></div>
+</div></section>`;
+
+  h += `<footer>${esc(sp.brand)} — ${esc(sp.address)} · ${esc(sp.phone)}<br><span style="opacity:.7">الموقع ده اتبنى بـ Buildly AI</span></footer></body></html>`;
+  return h;
+}
+</script>
+<script>
+/* ================= واجهة المحرّر ================= */
+let SP = null;            // spec الحالي
+let device = 'm';
+
+const TPLS = ['مطعم مشويات في المنصورة','عيادة أسنان في طنطا','متجر ملابس أونلاين','جيم ولياقة في القاهرة','أكاديمية كورسات برمجة','مكتب محاماة واستشارات'];
+$('#tpls').innerHTML = TPLS.map(t=>`<span class="tpl">${t}</span>`).join('');
+$$('#tpls .tpl').forEach(el=>el.onclick = ()=>{ $('#idea').value = el.textContent; });
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('on'), 1800);
+}
+function draw(){
+  if(!SP) return;
+  const doc = renderSite(SP);
+  $('#prev').srcdoc = doc;
+  renderPals(); renderSecs(); renderText();
+}
+function startWork(){
+  $('#startView').classList.add('hidden');
+  $('#workView').classList.remove('hidden');
+  draw();
+  fitDevice();
+}
+function fitDevice(){
+  const stage = $('#stage'), frame = $('#frame'), ifr = $('#prev');
+  const w = stage.clientWidth - 20;
+  if(device === 'm'){
+    frame.style.maxWidth = Math.min(430, w) + 'px';
+    frame.style.height = (stage.clientHeight - 20) + 'px';
+    ifr.style.transform = 'none'; ifr.style.width='100%'; ifr.style.height='100%';
+  } else {
+    const W = 1100, H = 1500;
+    const k = Math.min(1, w / W);
+    frame.style.maxWidth = (W*k) + 'px';
+    frame.style.height = (stage.clientHeight - 20) + 'px';
+    ifr.style.width = W+'px'; ifr.style.height = H+'px';
+    ifr.style.transformOrigin = 'top center';
+    ifr.style.transform = 'scale('+k+')';
+  }
+}
+window.addEventListener('resize', fitDevice);
+
+$('#genBtn').onclick = ()=>{
+  const idea = $('#idea').value.trim();
+  const brand = $('#brandIn').value.trim();
+  if(!idea && !brand){ toast('اكتب فكرة الموقع الأول'); return; }
+  SP = generate(idea, brand);
+  startWork();
+  toast('الموقع اتولّد — عدّل براحتك');
+};
+$('#idea').addEventListener('keydown', e=>{ if(e.key==='Enter') $('#genBtn').click(); });
+
+/* الألوان */
+function renderPals(){
+  $('#pals').innerHTML = PALETTES.map(p=>`<div class="pal ${SP.pal===p.id?'on':''}" data-p="${p.id}" title="${p.n}">
+    <i><b style="background:${p.accent}"></b><b style="background:${p.surface}"></b><b style="background:${p.ink}"></b></i></div>`).join('');
+  $$('#pals .pal').forEach(el=>el.onclick=()=>{ SP.pal = el.dataset.p; SP.accent = null; draw(); });
+  $('#accentIn').value = (SP.accent || palOf(SP.pal).accent);
+  $('#fonts').innerHTML = FONTS.map(f=>`<button class="btn ${SP.font===f.id?'pri':'ghost'} mini" data-f="${f.id}" style="flex:1">${f.n}</button>`).join('');
+  $$('#fonts button').forEach(el=>el.onclick=()=>{ SP.font = el.dataset.f; draw(); });
+}
+$('#accentIn').oninput = e=>{ if(!SP) return; SP.accent = e.target.value; $('#prev').srcdoc = renderSite(SP); };
+$('#shuffle').onclick = ()=>{ SP.pal = pick(PALETTES).id; SP.accent = null; SP.font = pick(FONTS).id; draw(); };
+
+/* الأقسام */
+const SECNAME = {services:'الخدمات', about:'مين إحنا', pricing:'الأسعار / المنيو', stats:'الأرقام', gallery:'صور', contact:'تواصل'};
+function renderSecs(){
+  $('#secList').innerHTML = SP.secs.map((s,i)=>`<div class="sec">
+    <button class="sw ${s.on?'on':''}" data-t="${i}"></button>
+    <div class="nm">${SECNAME[s.type]||s.type}</div>
+    <div class="ar"><button data-u="${i}">▲</button><button data-d="${i}">▼</button></div>
+  </div>`).join('');
+  $$('#secList .sw').forEach(el=>el.onclick=()=>{ const i=+el.dataset.t; SP.secs[i].on=!SP.secs[i].on; draw(); });
+  $$('#secList [data-u]').forEach(el=>el.onclick=()=>{ const i=+el.dataset.u; if(i>0){ const t=SP.secs[i-1]; SP.secs[i-1]=SP.secs[i]; SP.secs[i]=t; draw(); } });
+  $$('#secList [data-d]').forEach(el=>el.onclick=()=>{ const i=+el.dataset.d; if(i<SP.secs.length-1){ const t=SP.secs[i+1]; SP.secs[i+1]=SP.secs[i]; SP.secs[i]=t; draw(); } });
+  const missing = Object.keys(SECNAME).filter(t=>!SP.secs.some(s=>s.type===t));
+  $('#addSec').innerHTML = missing.length ? missing.map(t=>`<button class="btn ghost mini" data-add="${t}" style="flex:1">+ ${SECNAME[t]}</button>`).join('') : '<span style="font-size:12px;color:#7d8699">كل الأقسام موجودة</span>';
+  $$('#addSec [data-add]').forEach(el=>el.onclick=()=>{
+    const t = el.dataset.add;
+    const items = t==='services'?GENERIC.services.map(x=>({t:x[0],d:x[1]})):t==='stats'?GENERIC.stats.map(x=>({t:x[0],d:x[1]})):t==='gallery'?GENERIC.gallery.map(x=>({t:x})):t==='pricing'?GENERIC.menu.map(x=>({t:x[0],d:x[1],p:x[2]})):[];
+    SP.secs.push({type:t, on:true, title:SECNAME[t], items, text:t==='about'?GENERIC.about:''});
+    draw();
+  });
+}
+
+/* النصوص */
+function renderText(){
+  $('#tBrand').value = SP.brand; $('#tHero').value = SP.hero; $('#tSub').value = SP.sub;
+  $('#tPhone').value = SP.phone; $('#tAddr').value = SP.address;
+}
+const TXT = {tBrand:'brand', tHero:'hero', tSub:'sub', tPhone:'phone', tAddr:'address'};
+Object.keys(TXT).forEach(id=>{
+  $('#'+id).addEventListener('input', e=>{ if(!SP) return; SP[TXT[id]] = e.target.value; $('#prev').srcdoc = renderSite(SP); });
+});
+$('#newIdea').onclick = ()=>{
+  $('#workView').classList.add('hidden'); $('#startView').classList.remove('hidden');
+  $('#idea').value=''; $('#brandIn').value=''; SP=null;
+};
+
+/* تابات */
+$$('#tabs button').forEach(b=>b.onclick=()=>{
+  $$('#tabs button').forEach(x=>x.classList.toggle('on', x===b));
+  $$('.pane').forEach(p=>p.classList.toggle('on', p.id==='pane-'+b.dataset.pane));
+});
+/* أجهزة */
+$$('#dev button').forEach(b=>b.onclick=()=>{
+  device = b.dataset.dev;
+  $$('#dev button').forEach(x=>x.classList.toggle('on', x===b));
+  fitDevice();
+});
+
+/* النشر */
+const KEY = 'buildly.sites.v1';
+function allSites(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+$('#pubBtn').onclick = ()=>{
+  if(!SP){ toast('ولّد موقع الأول'); return; }
+  const db = allSites(); db[SP.id] = SP; localStorage.setItem(KEY, JSON.stringify(db));
+  const url = location.origin + location.pathname + '#/s/' + SP.id;
+  $('#pubLink').value = url; $('#openLink').href = url;
+  $('#sheet').classList.add('on');
+};
+$('#copyBtn').onclick = async ()=>{
+  const v = $('#pubLink').value;
+  try{ await navigator.clipboard.writeText(v); toast('اللينك اتنسخ'); }
+  catch(e){ $('#pubLink').select(); document.execCommand('copy'); toast('اللينك اتنسخ'); }
+};
+$('#dlBtn').onclick = ()=>{
+  const blob = new Blob([renderSite(SP)], {type:'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = (SP.brand||'site') + '.html'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+};
+$('#closeSheet').onclick = ()=> $('#sheet').classList.remove('on');
+
+/* مسار الموقع المنشور */
+function boot(){
+  const h = location.hash || '';
+  if(h.indexOf('#/s/')===0){
+    const id = h.slice(4);
+    const db = allSites(); const sp = db[id];
+    document.body.innerHTML = sp ? renderSite(sp)
+      : '<div style="font-family:sans-serif;padding:40px;text-align:center">الموقع مش موجود على الجهاز ده.<br><a href="app.html">ارجع للبناء</a></div>';
+    document.title = sp ? sp.brand : 'Buildly';
+    return;
+  }
+  if(h.indexOf('#idea=')===0){
+    $('#idea').value = decodeURIComponent(h.slice(6));
+    setTimeout(()=>{ $('#genBtn').click(); }, 150);
+  }
+}
+boot();
+</script>
+</body>
+</html>
