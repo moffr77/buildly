@@ -395,7 +395,7 @@ h2{font-size:clamp(22px,4vw,32px);font-weight:900;letter-spacing:-.5px}
 .about p{opacity:.75;font-size:15px}
 .prices{display:grid;gap:12px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .pr{background:${p.surface};border:1px solid ${p.dark?'rgba(255,255,255,.08)':'rgba(16,24,40,.07)'};border-radius:16px;padding:18px;display:flex;justify-content:space-between;gap:14px;align-items:center}
-.pr b{font-size:15px;min-width:0;flex:1}
+.pr>div:first-child{min-width:0}.pr b{font-size:15px}
 .pr small{display:block;opacity:.62;font-size:12.5px;margin-top:3px}
 .pr .amt{font-weight:900;color:${p.accent};white-space:nowrap;font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px;text-align:center}
@@ -435,7 +435,7 @@ footer{padding:28px 0;border-top:1px solid ${p.dark?'rgba(255,255,255,.08)':'rgb
 
   if(on('pricing')) h += `<section class="b" id="prc"><div class="w"><h2>${esc(S.pricing.title)}</h2>
 <p class="sub">أسعار معلنة من الأول — من غير مفاجآت في الآخر.</p>
-<div class="prices">${S.pricing.items.map(x=>`<div class="pr"><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div><div class="amt">${esc(x.p)}</div></div>`).join('')}</div></div></section>`;
+<div class="prices">${S.pricing.items.map(x=>`<div class="pr"><div><b>${esc(x.t)}</b><small>${esc(x.p)}</small></div><div class="amt">${esc(x.d)}</div></div>`).join('')}</div></div></section>`;
 
   if(on('stats')) h += `<section class="b" style="padding-top:0"><div class="w"><div class="stats">${S.stats.items.map(x=>`<div class="st"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div>`).join('')}</div></div></section>`;
 
