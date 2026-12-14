@@ -316,6 +316,12 @@ function detect(idea){
   }
   return null;
 }
+const CITIES=['القاهرة','الجيزة','الإسكندرية','اسكندرية','المنصورة','طنطا','الزقازيق','دمياط','بورسعيد','السويس','الإسماعيلية','أسيوط','المنيا','سوهاج','قنا','الأقصر','أسوان','بنها','شبين الكوم','كفر الشيخ','دمنهور','الفيوم','بني سويف','مرسى مطروح','الغردقة','شرم الشيخ','العاشر من رمضان','6 أكتوبر','مدينة نصر','المعادي'];
+function cityOf(idea){
+  const t=(idea||'');
+  for(const c of CITIES){ if(t.includes(c)) return c; }
+  return '';
+}
 function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 function uid(){ return Math.random().toString(36).slice(2,8); }
 
@@ -337,7 +343,7 @@ function generate(idea, brandName){
   return {
     id: uid(), idea: idea||'', kind: kind||'generic', label: b.label,
     brand: name, hero, sub, cta: b.cta,
-    phone: '0100 000 0000', address: 'القاهرة — مصر', hours:'يوميًا ٩ص — ١١م',
+    phone: '0100 000 0000', address: (cityOf(idea)||'القاهرة') + ' — مصر', hours:'يوميًا ٩ص — ١١م',
     pal: pal.id, font: font.id, secs
   };
 }
@@ -389,7 +395,7 @@ h2{font-size:clamp(22px,4vw,32px);font-weight:900;letter-spacing:-.5px}
 .about p{opacity:.75;font-size:15px}
 .prices{display:grid;gap:12px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .pr{background:${p.surface};border:1px solid ${p.dark?'rgba(255,255,255,.08)':'rgba(16,24,40,.07)'};border-radius:16px;padding:18px;display:flex;justify-content:space-between;gap:14px;align-items:center}
-.pr b{font-size:15px}
+.pr b{font-size:15px;min-width:0;flex:1}
 .pr small{display:block;opacity:.62;font-size:12.5px;margin-top:3px}
 .pr .amt{font-weight:900;color:${p.accent};white-space:nowrap;font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px;text-align:center}
